@@ -1,0 +1,635 @@
+:root {
+  --accent-orange: #f15a12;
+  --accent-dark: #0b0b0b;
+  --panel-yellow: #ffb200;
+  --muted: #333;
+}
+
+/* Сброс и базовые стили */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: transparent;
+}
+
+.site-header {
+  position: relative;
+  width: 100%;
+  height: 470px;
+  background: url("images/top-bg.jpg") no-repeat center top;
+  background-size: cover;
+  z-index: 1;
+}
+
+.left-bg {
+  position: absolute;
+  top: 470px;
+  left: 0;
+  width: 222px;
+  height: calc(100% - 100px); 
+  background: url("images/left-bg.jpg") no-repeat left top;
+  background-size: cover;
+  z-index: 1;
+}
+
+/* Верхнее меню */
+.top-menu {
+  font-family: 'Anton', sans-serif;
+  position: absolute;
+  right: 25px;
+  top: 40px;
+  font-size: 30px;
+}
+.top-menu ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+.top-menu a {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--dark);
+  /*background: rgb(255, 247, 0);*/
+  padding: 6px 10px;
+  border-radius: 2px;
+}
+.top-menu a:hover {
+  background: var(--orange);
+  color: #fff;
+}
+
+.tagline {
+  position: absolute;
+  bottom: 265px;
+  left: 65%;
+  transform: translateX(-55%);
+  font-weight: 700;
+  color: #222;
+  background: rgb(255, 247, 0);
+  padding: 4px 10px;
+  border-radius: 2px;
+  font-size: 22px;
+}
+
+
+
+
+/* === Основное позиционирование === */
+.page-content {
+  background: #fff;
+  padding: 40px 0;
+}
+
+.content-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  gap: 40px;
+  max-width: 1100px;
+  margin-left: 260px; /* смещение вправо под левый фон */
+}
+
+/* === Левый блок === */
+.left-block {
+  background-color: #e24d0f; /* насыщенный оранжевый */
+  color: #fff;
+  padding: 25px 20px;
+  width: 45%;
+  border: 3px solid #000;
+  box-sizing: border-box;
+}
+
+/* Список с плюсами */
+.info-list {
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+}
+
+.info-list li {
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  padding: 10px 0;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+}
+
+.info-list .plus {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background: #000;
+  color: #f15a24;
+  font-weight: bold;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 20px;
+  margin-right: 10px;
+  font-family: Arial, sans-serif;
+}
+
+/* Нижняя часть левого блока (фото + текст) */
+.left-bottom {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: #fff;
+  color: #000;
+  padding: 10px;
+  border-left: 5px solid #000;
+}
+
+.left-bottom img {
+  width: 120px;
+  height: auto;
+  border: 3px solid #000;
+}
+
+.left-bottom p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.3rem;
+}
+
+/* === Правый блок === */
+.right-block {
+  background-color: #f57c2b; /* светлее оранжевый */
+  color: #000;
+  padding: 25px 25px 15px;
+  width: 55%;
+  border: 3px solid #000;
+  box-sizing: border-box;
+}
+
+.right-top h2 {
+  background: #000;
+  color: #fff;
+  padding: 5px 10px;
+  text-transform: uppercase;
+  font-weight: bold;
+  display: inline-block;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+}
+
+.right-top p,
+.right-bottom p {
+  font-size: 0.95rem;
+  line-height: 1.5rem;
+  margin-bottom: 15px;
+}
+
+/* Нижняя часть правого блока (картинка + текст справа) */
+.right-bottom {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.right-bottom img {
+  width: 160px;
+  height: auto;
+  border: 3px solid #fff;
+}
+
+/* === Адаптив для экранов до 900px === */
+@media (max-width: 900px) {
+  .content-wrapper {
+    flex-direction: column;
+    margin-left: 0;
+  }
+
+  .left-block, .right-block {
+    width: 100%;
+  }
+
+  .left-bottom, .right-bottom {
+    flex-direction: column;
+  }
+
+  .right-bottom img, .left-bottom img {
+    width: 100%;
+  }
+}
+
+
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+/* === Заголовки блоков === */
+.section-title {
+  background: #000;
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 2rem;
+  padding: 15px 20px;
+  margin: 20px 0 20px;
+  position: relative;
+  left: -25px;
+  width: calc(100% + 50px);
+  box-sizing: border-box;
+}
+
+
+/* Уточнение для блоков */
+.left-block .section-title {
+  background: #000;
+  color: #fff;
+  font-size: 1.8rem;
+}
+
+.right-block .section-title {
+  background: #000;
+  color: #fff;
+  font-size: 2rem;
+}
+
+.right-block .section-title {
+  margin-top: 0;
+  top: 0;
+}
+
+.right-block article {
+  margin-top: 0px;
+}
+
+/* === Исправления для структуры === */
+.left-block {
+  background-color: #e24d0f;
+  color: #fff;
+  padding: 25px 20px 15px;
+  width: 45%;
+  /* border: 3px solid #000; */
+  box-sizing: border-box;
+}
+
+.left-block .info-list {
+    font-style: var(--accent-dark);
+}
+
+.right-block {
+  background-color: #f57c2b;
+  color: #000;
+  padding: 0px 25px 15px;
+  width: 55%;
+  /* border: 3px solid #000; */
+  box-sizing: border-box;
+  height: fit-content; /* чтобы блок не растягивался */
+  margin-bottom: 0;   
+}
+
+.left-bottom {
+  background: #fff;
+  color: #000;
+  padding: 10px;
+  border-left: 5px solid #000;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.left-bottom img {
+  width: 120px;
+  border: 3px solid #000;
+}
+
+/* === Тестовый отступ под заголовками === */
+.info-list {
+  margin-top: 15px;
+}
+
+
+
+/* === Newsletter Section === */
+.newsletter-section {
+  background: #fff;
+  border-top: 3px solid #000;
+  border-bottom: 3px solid #000;
+  padding: 20px 30px;
+  width: 55%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0;
+  align-self: flex-end; /* <-- вот эта строка — ключевая */
+}
+
+
+.newsletter-form {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+}
+
+.newsletter-form label {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #000;
+  margin-bottom: 5px;
+}
+
+.newsletter-row {
+  display: flex;
+  gap: 8px;
+}
+
+.newsletter-row input {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #000;
+  border-radius: 0;
+  font-size: 1rem;
+}
+
+.newsletter-row button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+}
+
+.newsletter-row button:hover {
+  background: #222;
+}
+
+
+
+
+
+.content-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Левая колонка фиксированной ширины */
+.left-block {
+  width: 40%;
+  background: #f77f00; /* пример фона */
+  box-sizing: border-box;
+}
+
+/* Правая колонка тянется на всё оставшееся пространство */
+.right-column {
+  flex: 1; /* тянет блок до конца */
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Основной правый блок */
+.right-block {
+  background: #fca311;
+  padding: 0px 22px;
+  border: 3px solid #000;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.right-block p {
+    line-height: 1.7;
+}
+
+/* Newsletter строго под правым блоком */
+.newsletter-section {
+  background: #fff;
+  border-top: 3px solid #000;
+  border-bottom: 3px solid #000;
+  padding: 20px 30px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%; /* тянется до конца */
+  margin-top: 0;
+}
+
+.newsletter-form {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+}
+
+.newsletter-form label {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #000;
+  margin-bottom: 5px;
+}
+
+.newsletter-row {
+  display: flex;
+  gap: 8px;
+}
+
+.newsletter-row input {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #000;
+  border-radius: 0;
+  font-size: 1rem;
+}
+
+.newsletter-row button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+}
+
+.newsletter-row button:hover {
+  background: #222;
+}
+
+.site-footer {
+  background: #fff;
+  border-top: 3px solid #000;
+  padding: 15px 40px;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  bottom: 0;
+  left: 0;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  margin-top: 60px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-left {
+  color: #000;
+  font-weight: 600;
+}
+
+.footer-right a {
+  color: #000;
+  text-decoration: none;
+  margin: 0 5px;
+  font-weight: 600;
+}
+
+.footer-right a:hover {
+  text-decoration: underline;
+}
+
+
+
+.header-logo {
+  font-family: 'Anton', sans-serif;
+  position: absolute;
+  left: 390px;  
+  top: 350px;     
+  color: #111;
+  text-align: left;
+}
+
+.header-logo h1 {
+  font-size: 45px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.header-logo p {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 24px;
+  line-height: 30px;
+  color: #000000;
+  margin: 2px 0 0 2px;
+  text-transform: uppercase;
+}
+
+.welcome-text {
+  font-family: "Segoe UI", sans-serif;
+  position: absolute;
+  left: 800px;  
+  top: 250px;     
+  color: #111;
+  text-align: left;
+  max-width: fit-content;
+}
+
+.welcome-text h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 1px;
+  line-height: 50px;
+  text-transform: uppercase;
+  color: #222;
+}
+
+.welcome-text p {
+  font-size: 16px;
+  color: #333;
+  margin: 2px 0 0 2px;
+  line-height: 25px;
+  text-transform: uppercase;
+}
+
+
+.top-icons {
+  position: absolute;
+  top: 15px;
+  left: 25px;
+  display: flex;
+  gap: 15px;
+  z-index: 20;
+}
+
+.top-icons a img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.top-icons a img:hover {
+  transform: scale(1.15);
+  opacity: 0.8;
+}
+
+
+.icon-site {
+  position: absolute;
+  top: 290px;
+  left: 510px;
+  display: flex;
+  gap: 15px;
+  z-index: 20;
+}
+
+.icon-site a img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.icon-site a img:hover {
+  transform: scale(1.15);
+  opacity: 1;
+}
+
+/* Адаптивность */
+@media (max-width: 900px) {
+  .page-content {
+    grid-template-columns: 1fr;
+  }
+  .left-bg { display: none; }
+  .top-menu {
+    position: static;
+    text-align: center;
+    margin-top: 100px;
+  }
+  .top-menu ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .tagline {
+    position: static;
+    transform: none;
+    margin-top: 10px;
+  }
+}
